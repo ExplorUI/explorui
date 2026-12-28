@@ -6,6 +6,10 @@ ExplorUI is a small, dependency-free JavaScript library for turning authored, ve
 
 **Status:** pre-release alpha; not yet published to npm. The implementation was extracted from CirriusTech's interactive research publishing prototype. Do not rely on the current API or schema vocabulary as stable until a release is reviewed.
 
+## Documentation
+
+The repository includes a standalone documentation site with 27 live examples, a JSON playground, quick-start guides and a schema reference. Build it with `npm run site` and serve `dist/`; Netlify configuration is included. No analytics or runtime services.
+
 ## First five minutes
 
 Clone the repository and run the checks (Node 20+):
@@ -80,4 +84,4 @@ Browser and accessibility validation are release gates. Node tests exercise vali
 
 ## Licensing
 
-Apache-2.0 is the proposed licence for the extracted library. Review source provenance and authorisation before changing repository visibility or publishing the package. No third-party runtime code or site images are intentionally included.
+The public source is licensed under Apache-2.0. The alpha package remains unpublished; review provenance and release gates before distributing a tagged or npm release. No third-party runtime code or site images are intentionally included.

@@ -26,7 +26,10 @@
     "validate": "node scripts/validate.mjs",
     "test": "node --test tests/*.test.mjs",
     "demo": "node scripts/build-demo.mjs",
-    "test:browser": "node tests/browser.mjs"
+    "test:browser": "node tests/browser.mjs",
+    "site": "node scripts/build-site.mjs",
+    "test:site": "node --test tests/site.test.mjs",
+    "test:site:browser": "node tests/site-browser.mjs"
   },
   "repository": {
     "type": "git",
