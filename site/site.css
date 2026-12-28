@@ -23,9 +23,7 @@ a:hover {text-decoration-thickness:2px}
 header {background:var(--paper);border-bottom:1px solid var(--line)}
 .header-inner {display:flex;align-items:center;justify-content:space-between;gap:1.5rem;min-height:76px;flex-wrap:wrap;padding-block:.85rem}
 .brand {display:flex;align-items:center;gap:.65rem;font-size:1.4rem;font-weight:800;letter-spacing:-.045em;text-decoration:none;color:var(--ink)}
-.brand-mark {display:grid;grid-template-columns:repeat(2,10px);gap:3px;transform:rotate(-8deg)}
-.brand-mark i {display:block;height:10px;border:2px solid var(--accent);border-radius:3px}
-.brand-mark i:nth-child(2),.brand-mark i:nth-child(3){background:var(--accent)}
+.brand-mark {display:block;width:40px;height:40px;border-radius:9px;flex-shrink:0}
 nav {display:flex;gap:clamp(.75rem,2vw,1.65rem);align-items:center;flex-wrap:wrap}
 nav a {font-size:.94rem;color:var(--muted);font-weight:600;text-decoration:none;padding-block:.25rem}
 nav a[aria-current] {color:var(--accent);border-bottom:2px solid var(--accent)}

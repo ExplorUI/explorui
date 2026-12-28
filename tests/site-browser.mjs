@@ -19,7 +19,7 @@ const server=createServer((req,res)=>{
   const file=files.get(path);
   if(!file){res.statusCode=404;res.end();return;}
   res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'");
-  res.setHeader('Content-Type',path.endsWith('.mjs')?'text/javascript':path.endsWith('.css')?'text/css':path.endsWith('.json')?'application/json':'text/html');
+  res.setHeader('Content-Type',path.endsWith('.mjs')?'text/javascript':path.endsWith('.css')?'text/css':path.endsWith('.json')?'application/json':path.endsWith('.png')?'image/png':'text/html');
   res.end(file);
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
@@ -35,6 +35,7 @@ try{
   await page.goto(base+'/');
   await page.locator('[data-explorui-mounted=true]').waitFor();
   assert.ok(await page.locator('.hero .explorui select').count()===3);
+  assert.equal(await page.locator('img.brand-mark').evaluate(n=>n.complete&&n.naturalWidth===512),true);
   assert.equal(await page.locator('.hero .explorui select').first().evaluate(n=>getComputedStyle(n).colorScheme),'dark');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'Home horizontal overflow');
   await page.goto(base+'/components/');

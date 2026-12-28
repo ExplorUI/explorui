@@ -1,5 +1,7 @@
 # ExplorUI
 
+<img src="brand/explorui-logo.png" alt="ExplorUI logo" width="112">
+
 **Don't just read. Explore.**
 
 ExplorUI is a small, dependency-free JavaScript library for turning authored, versioned JSON into interactive research, educational and technical documents. Readers can change assumptions, inspect evidence and explore models locally. Ordinary text remains available without JavaScript.
@@ -7,6 +9,8 @@ ExplorUI is a small, dependency-free JavaScript library for turning authored, ve
 **Status:** pre-release alpha; not yet published to npm. The implementation was extracted from CirriusTech's interactive research publishing prototype. Do not rely on the current API or schema vocabulary as stable until a release is reviewed.
 
 ## Documentation
+
+[explorui.dev](https://explorui.dev) — live documentation, examples and playground.
 
 The repository includes a standalone documentation site with 27 live examples, a JSON playground, quick-start guides and a schema reference. Build it with `npm run site` and serve `dist/`; Netlify configuration is included. No analytics or runtime services.
 

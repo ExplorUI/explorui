@@ -12,10 +12,11 @@ test('static docs build is deterministic, self-contained and publishes only perm
   const first=await Promise.all(pages.map(p=>read('dist/'+p)));
   build();
   for(let i=0;i<pages.length;i++)assert.deepEqual(await read('dist/'+pages[i]),first[i]);
-  assert.deepEqual((await readdir(new URL('dist/',root))).sort(),['LICENSE','components','docs','examples','index.html','playground','playground.mjs','schemas','site.css','src']);
+  assert.deepEqual((await readdir(new URL('dist/',root))).sort(),['LICENSE','components','docs','examples','explorui-logo.png','index.html','playground','playground.mjs','schemas','site.css','src']);
   for(const file of await readdir(new URL('src/',root)))assert.deepEqual(await read('dist/src/'+file),await read('src/'+file));
   for(const file of await readdir(new URL('schemas/',root)))assert.deepEqual(await read('dist/schemas/'+file),await read('schemas/'+file));
   assert.deepEqual(await read('dist/LICENSE'),await read('LICENSE'));
+  assert.deepEqual(await read('dist/explorui-logo.png'),await read('brand/explorui-logo.png'));
   for(const p of pages){
     const html=(await read('dist/'+p)).toString();
     assert.match(html,/Content-Security-Policy/);
