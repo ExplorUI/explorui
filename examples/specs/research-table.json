@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "type": "data-table",
+  "title": "Evidence register",
+  "summary": "Filter and sort synthetic records.",
+  "fallback": [
+    "A: observation, 6.",
+    "B: inference, 2.",
+    "C: observation, 9."
+  ],
+  "columns": [
+    {
+      "id": "record",
+      "label": "Record",
+      "kind": "text"
+    },
+    {
+      "id": "type",
+      "label": "Type",
+      "kind": "text"
+    },
+    {
+      "id": "count",
+      "label": "Count",
+      "kind": "number"
+    }
+  ],
+  "rows": [
+    [
+      "A",
+      "Observation",
+      6
+    ],
+    [
+      "B",
+      "Inference",
+      2
+    ],
+    [
+      "C",
+      "Observation",
+      9
+    ]
+  ]
+}

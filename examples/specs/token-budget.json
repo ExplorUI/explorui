@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "type": "parameter-calculator",
+  "title": "Inference volume calculator",
+  "summary": "Estimate daily token volume from a synthetic workload. Not a price quote or benchmark.",
+  "fallback": [
+    "Daily requests × tokens per request = daily tokens.",
+    "At 100 requests and 2,000 tokens per request, the result is 200,000 tokens/day.",
+    "Inputs are bounded non-negative integers; the calculator rejects invalid values."
+  ],
+  "operation": "product",
+  "inputs": [
+    {
+      "id": "requests",
+      "label": "Requests per day",
+      "min": 0,
+      "max": 10000,
+      "initial": 100
+    },
+    {
+      "id": "tokens",
+      "label": "Tokens per request",
+      "min": 0,
+      "max": 100000,
+      "initial": 2000
+    }
+  ],
+  "unit": "tokens/day"
+}

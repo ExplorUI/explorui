@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "type": "evidence-timeline",
+  "title": "A fictional CI investigation",
+  "summary": "Filter by evidence category and expand events. All events are synthetic.",
+  "fallback": [
+    "09:00 — An unusual issue was observed (observation).",
+    "09:02 — A workflow run was correlated (inference, not attribution).",
+    "09:06 — The workflow configuration was reviewed (observation).",
+    "09:15 — The team proposed remediation (response)."
+  ],
+  "categories": [
+    {
+      "id": "observation",
+      "label": "Observation"
+    },
+    {
+      "id": "inference",
+      "label": "Inference"
+    },
+    {
+      "id": "response",
+      "label": "Response"
+    }
+  ],
+  "events": [
+    {
+      "time": "09:00",
+      "category": "observation",
+      "title": "Unusual issue reported",
+      "detail": "A test fixture produced an unexpected marker in an issue.",
+      "source": "Synthetic fixture A"
+    },
+    {
+      "time": "09:02",
+      "category": "inference",
+      "title": "Workflow correlation",
+      "detail": "Timing suggests a relationship; it does not establish causation or actor identity.",
+      "source": "Synthetic fixture B"
+    },
+    {
+      "time": "09:06",
+      "category": "observation",
+      "title": "Configuration reviewed",
+      "detail": "An automated workflow accepted issue metadata as input.",
+      "source": "Synthetic fixture C"
+    },
+    {
+      "time": "09:15",
+      "category": "response",
+      "title": "Remediation proposed",
+      "detail": "Review the trust boundary and validate untrusted values before processing.",
+      "source": "Synthetic fixture D"
+    }
+  ]
+}

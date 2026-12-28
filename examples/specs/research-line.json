@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 2,
+  "type": "chart",
+  "title": "Line chart",
+  "summary": "Synthetic counts; selectable series where applicable.",
+  "fallback": [
+    "Day 1: 2 observations, 1 reviewed.",
+    "Day 2: 6 observations, 4 reviewed.",
+    "Day 3: 9 observations, 7 reviewed."
+  ],
+  "kind": "line",
+  "series": [
+    {
+      "id": "observed",
+      "label": "Observations"
+    },
+    {
+      "id": "reviewed",
+      "label": "Reviewed"
+    }
+  ],
+  "points": [
+    {
+      "label": "Day 1",
+      "x": 1,
+      "values": [
+        2,
+        1
+      ]
+    },
+    {
+      "label": "Day 2",
+      "x": 2,
+      "values": [
+        6,
+        4
+      ]
+    },
+    {
+      "label": "Day 3",
+      "x": 3,
+      "values": [
+        9,
+        7
+      ]
+    }
+  ]
+}

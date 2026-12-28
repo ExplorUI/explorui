@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 2,
+  "type": "weighted-decision",
+  "title": "Design trade-offs",
+  "summary": "Adjust weights to explore the consequences of subjective scores.",
+  "fallback": [
+    "Scores out of 10: isolated worker 9, 4; shared worker 3, 9. Initial isolation weight 8, simplicity 4."
+  ],
+  "criteria": [
+    {
+      "id": "isolation",
+      "label": "Isolation",
+      "weight": 8
+    },
+    {
+      "id": "simplicity",
+      "label": "Simplicity",
+      "weight": 4
+    }
+  ],
+  "choices": [
+    {
+      "label": "Isolated worker",
+      "scores": [
+        9,
+        4
+      ]
+    },
+    {
+      "label": "Shared worker",
+      "scores": [
+        3,
+        9
+      ]
+    }
+  ]
+}

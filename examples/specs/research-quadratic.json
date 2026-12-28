@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 2,
+  "type": "function-plot",
+  "title": "Quadratic model",
+  "summary": "Fixed formula; adjust its parameter. The result is illustrative.",
+  "fallback": [
+    "y = coefficient × x²; at coefficient 2 and x 10, y = 200."
+  ],
+  "kind": "quadratic",
+  "parameter": {
+    "label": "Coefficient",
+    "min": 0,
+    "max": 20,
+    "initial": 2
+  },
+  "xMax": 10
+}

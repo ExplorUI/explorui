@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "type": "protocol-state-explorer",
+  "title": "Proposal lifecycle",
+  "summary": "Walk a fictional broker proposal through allowed transitions; reset to start again.",
+  "fallback": [
+    "Pending proposals can be approved or rejected.",
+    "Approved proposals may be executed or revoked.",
+    "Executed, rejected and revoked are terminal states. Approval never executes automatically."
+  ],
+  "states": [
+    {
+      "id": "pending",
+      "label": "Pending"
+    },
+    {
+      "id": "approved",
+      "label": "Approved"
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected"
+    },
+    {
+      "id": "executed",
+      "label": "Executed"
+    },
+    {
+      "id": "revoked",
+      "label": "Revoked"
+    }
+  ],
+  "initial": "pending",
+  "transitions": [
+    {
+      "from": "pending",
+      "to": "approved",
+      "label": "Approve"
+    },
+    {
+      "from": "pending",
+      "to": "rejected",
+      "label": "Reject"
+    },
+    {
+      "from": "approved",
+      "to": "executed",
+      "label": "Execute"
+    },
+    {
+      "from": "approved",
+      "to": "revoked",
+      "label": "Revoke"
+    }
+  ]
+}

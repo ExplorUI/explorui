@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 2,
+  "type": "architecture-explorer",
+  "title": "Architecture assumptions",
+  "summary": "Disable the declared consent assumption to alter the modelled edge.",
+  "fallback": [
+    "Agent → broker: proposal. Broker → processor: data transfer only with consent."
+  ],
+  "nodes": [
+    {
+      "id": "agent",
+      "label": "Agent",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "broker",
+      "label": "Broker",
+      "x": 1,
+      "y": 0
+    },
+    {
+      "id": "processor",
+      "label": "Processor",
+      "x": 2,
+      "y": 1
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "consent",
+      "label": "Consent granted"
+    }
+  ],
+  "edges": [
+    {
+      "from": "agent",
+      "to": "broker",
+      "label": "Proposal",
+      "requires": []
+    },
+    {
+      "from": "broker",
+      "to": "processor",
+      "label": "Transfer",
+      "requires": [
+        "consent"
+      ]
+    }
+  ]
+}

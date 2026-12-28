@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "type": "dependency-graph",
+  "title": "Load-bearing assumptions",
+  "summary": "Disable a root assumption to see its dependent conclusions become unsupported. This is a simple AND dependency graph.",
+  "fallback": [
+    "Trusted identity and verified revision support request binding.",
+    "Request binding and explicit consent support eligible execution.",
+    "Removing any prerequisite removes support for its dependants; unsupported is not necessarily disproven."
+  ],
+  "nodes": [
+    {
+      "id": "identity",
+      "label": "Trusted identity",
+      "requires": []
+    },
+    {
+      "id": "revision",
+      "label": "Verified revision",
+      "requires": []
+    },
+    {
+      "id": "consent",
+      "label": "Explicit consent",
+      "requires": []
+    },
+    {
+      "id": "binding",
+      "label": "Request binding",
+      "requires": [
+        "identity",
+        "revision"
+      ]
+    },
+    {
+      "id": "execution",
+      "label": "Eligible execution",
+      "requires": [
+        "binding",
+        "consent"
+      ]
+    }
+  ]
+}

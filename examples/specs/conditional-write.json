@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "type": "requirements-explorer",
+  "title": "If-Match: conditional write",
+  "summary": "Illustrative single-tag comparison; assumes the current tag is strong. This is not a standards-analysis engine result.",
+  "fallback": [
+    "RFC 9110 §§ 13.1.1 and 8.8.3.2 require strong comparison for If-Match.",
+    "Absent If-Match imposes no such precondition. A matching strong tag satisfies it; a weak or unequal tag does not.",
+    "A failed precondition prevents a new mutation. A 412 response or, in the already-completed case, a successful response may be appropriate. Other preconditions and authorisation are out of scope."
+  ],
+  "inputs": [
+    {
+      "id": "condition",
+      "label": "If-Match",
+      "initial": "tag",
+      "options": [
+        {
+          "id": "absent",
+          "label": "Absent"
+        },
+        {
+          "id": "star",
+          "label": "*"
+        },
+        {
+          "id": "tag",
+          "label": "Single entity tag"
+        }
+      ]
+    },
+    {
+      "id": "exists",
+      "label": "Representation exists",
+      "initial": "yes",
+      "options": [
+        {
+          "id": "yes",
+          "label": "Yes"
+        },
+        {
+          "id": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "strength",
+      "label": "Supplied tag strength",
+      "initial": "strong",
+      "options": [
+        {
+          "id": "strong",
+          "label": "Strong"
+        },
+        {
+          "id": "weak",
+          "label": "Weak"
+        }
+      ]
+    },
+    {
+      "id": "match",
+      "label": "Opaque tag matches",
+      "initial": "yes",
+      "options": [
+        {
+          "id": "yes",
+          "label": "Yes"
+        },
+        {
+          "id": "no",
+          "label": "No"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "result": "Not applicable: no If-Match constraint.",
+      "when": [
+        {
+          "input": "condition",
+          "value": "absent"
+        }
+      ]
+    },
+    {
+      "result": "Satisfied: a current representation exists.",
+      "when": [
+        {
+          "input": "condition",
+          "value": "star"
+        },
+        {
+          "input": "exists",
+          "value": "yes"
+        }
+      ]
+    },
+    {
+      "result": "Satisfied: strong tag comparison succeeds.",
+      "when": [
+        {
+          "input": "condition",
+          "value": "tag"
+        },
+        {
+          "input": "exists",
+          "value": "yes"
+        },
+        {
+          "input": "strength",
+          "value": "strong"
+        },
+        {
+          "input": "match",
+          "value": "yes"
+        }
+      ]
+    }
+  ],
+  "otherwise": "Failed: no new mutation may be performed. See RFC 9110 for response exceptions."
+}

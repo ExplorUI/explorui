@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 2,
+  "type": "chart",
+  "title": "Bar chart",
+  "summary": "Synthetic counts; selectable series where applicable.",
+  "fallback": [
+    "A: 6 observations, 4 reviewed.",
+    "B: 9 observations, 7 reviewed.",
+    "C: 3 observations, 2 reviewed."
+  ],
+  "kind": "bar",
+  "series": [
+    {
+      "id": "observed",
+      "label": "Observations"
+    },
+    {
+      "id": "reviewed",
+      "label": "Reviewed"
+    }
+  ],
+  "points": [
+    {
+      "label": "A",
+      "x": 1,
+      "values": [
+        6,
+        4
+      ]
+    },
+    {
+      "label": "B",
+      "x": 2,
+      "values": [
+        9,
+        7
+      ]
+    },
+    {
+      "label": "C",
+      "x": 3,
+      "values": [
+        3,
+        2
+      ]
+    }
+  ]
+}

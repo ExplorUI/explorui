@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "type": "panels",
+  "title": "Carousel views",
+  "summary": "Navigate the same evidence from different perspectives.",
+  "fallback": [
+    "Observation: A synthetic event was recorded.",
+    "Inference: A relationship is possible, but remains unproven.",
+    "Experiment: A controlled test could challenge the hypothesis."
+  ],
+  "kind": "carousel",
+  "panels": [
+    {
+      "title": "Observation",
+      "body": "A synthetic event was recorded."
+    },
+    {
+      "title": "Inference",
+      "body": "A relationship is possible, but remains unproven."
+    },
+    {
+      "title": "Experiment",
+      "body": "A controlled test could challenge the hypothesis."
+    }
+  ]
+}

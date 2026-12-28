@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "type": "trust-boundary-simulator",
+  "title": "Broker-mediated consent",
+  "summary": "Synthetic policy example inspired by architectural boundaries, not a production policy implementation.",
+  "fallback": [
+    "Unclassified data cannot cross the model boundary.",
+    "A transfer requires classification, policy permission and operator consent.",
+    "A permitted transfer is not authority to perform an action."
+  ],
+  "inputs": [
+    {
+      "id": "classified",
+      "label": "Data classified",
+      "initial": "yes",
+      "options": [
+        {
+          "id": "yes",
+          "label": "Yes"
+        },
+        {
+          "id": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "policy",
+      "label": "Policy permits transfer",
+      "initial": "yes",
+      "options": [
+        {
+          "id": "yes",
+          "label": "Yes"
+        },
+        {
+          "id": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "consent",
+      "label": "Operator consent",
+      "initial": "no",
+      "options": [
+        {
+          "id": "yes",
+          "label": "Yes"
+        },
+        {
+          "id": "no",
+          "label": "No"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "result": "Denied: classify the data first.",
+      "when": [
+        {
+          "input": "classified",
+          "value": "no"
+        }
+      ]
+    },
+    {
+      "result": "Denied: policy does not permit transfer.",
+      "when": [
+        {
+          "input": "policy",
+          "value": "no"
+        }
+      ]
+    },
+    {
+      "result": "Denied: explicit consent is missing.",
+      "when": [
+        {
+          "input": "consent",
+          "value": "no"
+        }
+      ]
+    },
+    {
+      "result": "Transfer permitted in this illustrative policy only.",
+      "when": [
+        {
+          "input": "classified",
+          "value": "yes"
+        },
+        {
+          "input": "policy",
+          "value": "yes"
+        },
+        {
+          "input": "consent",
+          "value": "yes"
+        }
+      ]
+    }
+  ],
+  "otherwise": "Denied: no matching permit rule."
+}

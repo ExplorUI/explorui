@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "type": "quiz",
+  "title": "Evidence reasoning",
+  "summary": "Test a distinction in research reasoning.",
+  "fallback": [
+    "Correlation alone cannot establish causation."
+  ],
+  "questions": [
+    {
+      "prompt": "What does temporal correlation establish?",
+      "options": [
+        {
+          "id": "relation",
+          "label": "A possible relationship"
+        },
+        {
+          "id": "cause",
+          "label": "Proven causation"
+        }
+      ],
+      "correct": "relation",
+      "explanation": "Correlation is a lead, not proof of causation."
+    }
+  ]
+}

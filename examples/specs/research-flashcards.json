@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "type": "flashcards",
+  "title": "Research vocabulary",
+  "summary": "Recall the distinction before revealing the answer.",
+  "fallback": [
+    "Observation: directly recorded evidence. Inference: interpretation of evidence."
+  ],
+  "cards": [
+    {
+      "front": "Observation",
+      "back": "Directly recorded evidence."
+    },
+    {
+      "front": "Inference",
+      "back": "Interpretation of evidence."
+    }
+  ]
+}

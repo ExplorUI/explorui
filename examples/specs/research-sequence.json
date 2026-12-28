@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "type": "sequence-explorer",
+  "title": "Proposal sequence",
+  "summary": "Step through a fictional broker-mediated interaction.",
+  "fallback": [
+    "Agent proposes to broker; broker requests operator consent; operator returns decision."
+  ],
+  "actors": [
+    {
+      "id": "agent",
+      "label": "Agent"
+    },
+    {
+      "id": "broker",
+      "label": "Broker"
+    },
+    {
+      "id": "operator",
+      "label": "Operator"
+    }
+  ],
+  "steps": [
+    {
+      "from": "agent",
+      "to": "broker",
+      "label": "Propose",
+      "detail": "No execution is authorised."
+    },
+    {
+      "from": "broker",
+      "to": "operator",
+      "label": "Request consent",
+      "detail": "The broker owns the decision boundary."
+    },
+    {
+      "from": "operator",
+      "to": "broker",
+      "label": "Decision",
+      "detail": "A decision is returned; no action is simulated here."
+    }
+  ]
+}

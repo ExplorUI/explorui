@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 2,
+  "type": "dashboard",
+  "title": "Shared-state research dashboard",
+  "summary": "Filter by category and choose a metric; every panel follows the same state.",
+  "fallback": [
+    "Observations A: 6 collected, 4 reviewed; B: 9 and 7. Inference C: 3 and 2. Totals: 18 collected, 13 reviewed."
+  ],
+  "categories": [
+    {
+      "id": "observation",
+      "label": "Observation"
+    },
+    {
+      "id": "inference",
+      "label": "Inference"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "collected",
+      "label": "Collected"
+    },
+    {
+      "id": "reviewed",
+      "label": "Reviewed"
+    }
+  ],
+  "rows": [
+    {
+      "label": "A",
+      "category": "observation",
+      "values": [
+        6,
+        4
+      ]
+    },
+    {
+      "label": "B",
+      "category": "observation",
+      "values": [
+        9,
+        7
+      ]
+    },
+    {
+      "label": "C",
+      "category": "inference",
+      "values": [
+        3,
+        2
+      ]
+    }
+  ],
+  "views": [
+    {
+      "type": "metric",
+      "label": "Total"
+    },
+    {
+      "type": "chart",
+      "label": "By record"
+    },
+    {
+      "type": "table",
+      "label": "Records"
+    }
+  ]
+}

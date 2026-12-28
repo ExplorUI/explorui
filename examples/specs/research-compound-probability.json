@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 2,
+  "type": "function-plot",
+  "title": "Compound-Probability model",
+  "summary": "Fixed formula; adjust its parameter. The result is illustrative.",
+  "fallback": [
+    "For independent trials, P(at least one) = 1 − (1 − p)^n; at p=10% and n=10, approximately 65.13%."
+  ],
+  "kind": "compound-probability",
+  "parameter": {
+    "label": "Probability per trial (%)",
+    "min": 0,
+    "max": 20,
+    "initial": 10
+  },
+  "xMax": 10
+}

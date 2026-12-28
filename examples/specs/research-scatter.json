@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 2,
+  "type": "chart",
+  "title": "Scatter chart",
+  "summary": "Synthetic counts; selectable series where applicable.",
+  "fallback": [
+    "Trial A: 3 observations, 2 reviewed.",
+    "Trial B: 5 observations, 4 reviewed.",
+    "Trial C: 4 observations, 3 reviewed."
+  ],
+  "kind": "scatter",
+  "series": [
+    {
+      "id": "observed",
+      "label": "Observations"
+    },
+    {
+      "id": "reviewed",
+      "label": "Reviewed"
+    }
+  ],
+  "points": [
+    {
+      "label": "Trial A",
+      "x": 1,
+      "values": [
+        3,
+        2
+      ]
+    },
+    {
+      "label": "Trial B",
+      "x": 2,
+      "values": [
+        5,
+        4
+      ]
+    },
+    {
+      "label": "Trial C",
+      "x": 3,
+      "values": [
+        4,
+        3
+      ]
+    }
+  ]
+}

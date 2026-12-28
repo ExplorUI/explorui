@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "type": "code-comparison",
+  "title": "Policy configuration diff",
+  "summary": "Display changes as inert text, never execute them.",
+  "fallback": [
+    "Example changes mode from optional to required; not a real policy."
+  ],
+  "lines": [
+    {
+      "kind": "context",
+      "text": "policy:"
+    },
+    {
+      "kind": "remove",
+      "text": "  consent: optional"
+    },
+    {
+      "kind": "add",
+      "text": "  consent: required"
+    }
+  ]
+}

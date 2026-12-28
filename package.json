@@ -1,0 +1,42 @@
+{
+  "name": "explorui",
+  "version": "0.1.0-alpha.0",
+  "private": true,
+  "description": "Dependency-free declarative UI for interactive publishing.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./core": "./src/interactive-core.mjs",
+    "./mount": "./src/mount.mjs",
+    "./styles.css": "./src/explorui.css",
+    "./schemas/*": "./schemas/*"
+  },
+  "files": [
+    "src",
+    "schemas",
+    "LICENSE",
+    "README.md",
+    "SECURITY.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "demo": "node scripts/build-demo.mjs",
+    "test:browser": "node tests/browser.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ExplorUI/explorui.git"
+  },
+  "keywords": [
+    "declarative-ui",
+    "interactive-publishing",
+    "visualisation",
+    "offline",
+    "json-schema"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "type": "heatmap",
+  "title": "Control coverage",
+  "summary": "Synthetic test results, not an assurance rating.",
+  "fallback": [
+    "Broker: 3, 4, 2; Worker: 4, 2, 1. Scores are illustrative."
+  ],
+  "columns": [
+    "Isolation",
+    "Consent",
+    "Audit"
+  ],
+  "rows": [
+    {
+      "label": "Broker",
+      "values": [
+        3,
+        4,
+        2
+      ]
+    },
+    {
+      "label": "Worker",
+      "values": [
+        4,
+        2,
+        1
+      ]
+    }
+  ]
+}

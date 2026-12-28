@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 2,
+  "type": "tree-explorer",
+  "title": "Research artefact tree",
+  "summary": "Expand a fictional evidence package.",
+  "fallback": [
+    "Study contains observations and analysis; analysis contains limitations."
+  ],
+  "nodes": [
+    {
+      "id": "study",
+      "label": "Study",
+      "parent": "",
+      "detail": "Synthetic research package."
+    },
+    {
+      "id": "observations",
+      "label": "Observations",
+      "parent": "study",
+      "detail": "Recorded events."
+    },
+    {
+      "id": "analysis",
+      "label": "Analysis",
+      "parent": "study",
+      "detail": "Interpretations."
+    },
+    {
+      "id": "limits",
+      "label": "Limitations",
+      "parent": "analysis",
+      "detail": "No causal claim."
+    }
+  ]
+}
