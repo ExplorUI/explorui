@@ -18,51 +18,110 @@ ExplorUI is a small, dependency-free JavaScript library for turning authored, ve
 
 The repository includes a standalone documentation site with 27 live examples, a JSON playground, quick-start guides and a schema reference. Build it with `npm run site` and serve `dist/`; Netlify configuration is included. No analytics or runtime services.
 
-## First five minutes
+## Quick start: install from npm
 
-Install the published alpha from npm:
-
-```sh
-npm install --save-exact explorui@0.1.0-alpha.0
-```
-
-Import `validate` and `render` from `explorui` in your browser bundler and the stylesheet from `explorui/styles.css`. Verify the bundler serves the logo relative to the module. For a no-build site, copy the installed package's `src/` directory and `brand/explorui-logo.png` to the same public package directory as described below. The Git checkout also works independently of npm publication.
-
-Clone the repository and run the checks (Node 20+):
+Requires Node 20+ and npm to install the library. No Git checkout, bundler or backend is needed. In a terminal (Linux/macOS or a POSIX shell):
 
 ```sh
-npm run validate
-npm test
-npm run demo
-python3 -m http.server 8000
+mkdir explorui-demo && cd explorui-demo
+npm init -y
+npm install --save-exact --ignore-scripts explorui@0.1.0-alpha.0
+mkdir -p public/explorui/brand
+cp -R node_modules/explorui/src public/explorui/
+cp node_modules/explorui/brand/explorui-logo.png public/explorui/brand/
+cp node_modules/explorui/LICENSE public/explorui/
 ```
 
-Open `http://localhost:8000/examples/`. All 27 examples use synthetic data or illustrative public-standard scenarios. The catalogue is static HTML with text fallback; after loading, the interactive components need no network requests.
+Commit your `package-lock.json` and use `npm ci --ignore-scripts` for reproducible builds. Serve only the copied assets, never the whole `node_modules` directory.
 
-Use the library directly from a trusted module script:
+Create `public/index.html`:
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Workshop seats</title>
+  <link rel="stylesheet" href="./explorui/src/explorui.css">
+</head>
+<body>
+  <main>
+    <section class="explorui">
+      <h1>Workshop seats</h1>
+      <div id="mount"></div>
+      <p>Static explanation: 2 workshops × 10 seats = 20 seats.</p>
+    </section>
+    <a class="explorui-credit" data-explorui-credit href="https://explorui.dev/">
+      <img src="./explorui/brand/explorui-logo.png" alt="" width="32" height="32">
+      Powered by ExplorUI
+    </a>
+  </main>
+  <script type="module" src="./example.mjs"></script>
+</body>
+</html>
+```
+
+Create `public/example.mjs`:
 
 ```js
-import { validate, render } from './src/index.mjs';
+import { validate, render } from './explorui/src/index.mjs';
 
 const spec = {
   schemaVersion: 1,
   type: 'parameter-calculator',
-  title: 'Example',
-  summary: 'Multiply two bounded inputs.',
-  fallback: ['Default result: 6 units.'],
+  title: 'Workshop seats',
+  summary: 'Estimate capacity for multiple workshops.',
+  fallback: ['2 workshops × 10 seats = 20 seats.'],
   operation: 'product',
   inputs: [
-    { id: 'a', label: 'A', min: 0, max: 10, initial: 2 },
-    { id: 'b', label: 'B', min: 0, max: 10, initial: 3 }
+    { id: 'workshops', label: 'Workshops', min: 0, max: 20, initial: 2 },
+    { id: 'seats', label: 'Seats per workshop', min: 0, max: 100, initial: 10 }
   ],
-  unit: 'units'
+  unit: 'seats'
 };
 
-validate(spec);
-render(document.querySelector('#interactive'), spec);
+render(document.querySelector('#mount'), validate(spec));
 ```
 
-Serve the upstream `brand/explorui-logo.png` alongside `src/`. The renderer adds one linked page credit; static generators can supply their own accessible link with `data-explorui-credit` to retain it without JavaScript. Supply an empty mount element inside a container with class `explorui`, link `src/explorui.css`, and provide meaningful static fallback in the surrounding HTML. The optional `src/mount.mjs` adapter loads base64 UTF-8 JSON from `data-explorui` attributes. See `scripts/build-demo.mjs` for a complete safe encoding example. Do not convert untrusted document text into HTML.
+Run a local HTTP server (requires Python 3):
+
+```sh
+python3 -m http.server 8000 --directory public
+```
+
+Open [http://localhost:8000](http://localhost:8000). Change Workshops to 3 and Seats per workshop to 15; the result is 45 seats. Disable JavaScript and the static explanation and linked logo remain. The exact two source files are in [examples/npm-quickstart](examples/npm-quickstart/).
+
+### If your project already has a browser bundler
+
+Install the same pinned npm package. Use the same specification and mount element, but replace the first import in the browser entry module with:
+
+```js
+import { validate, render } from 'explorui';
+import 'explorui/styles.css';
+```
+
+Keep the section, mount, and static explanation in your HTML or framework template. Let your host bundle the stylesheet and call `render` after the mount exists. Do not use bare package imports in an unbundled browser module. Ensure your bundler emits the relative logo asset, or supply a static linked credit using the exported logo at `explorui/logo.png`. With React, Vue or Svelte, keep DOM ownership of the empty mount with ExplorUI and manage its lifecycle in the host.
+
+### Hugo and other static site generators
+
+Install with npm, mount only `node_modules/explorui/src/`, the logo and licence under `/explorui/`, and validate specifications against the package at build time. [The Hugo guide](https://explorui.dev/docs/#hugo) includes the exact mounts and the optional Git-submodule alternative.
+
+### Develop or inspect upstream Git source
+
+If you want the full example catalogue, source tests or to contribute (Node 20+, Git and Python 3):
+
+```sh
+git clone https://github.com/ExplorUI/explorui.git
+cd explorui
+npm run validate
+npm test
+npm run site
+python3 -m http.server 8000 --directory dist
+```
+
+Open [http://localhost:8000](http://localhost:8000). All 27 examples use synthetic data or illustrative public-standard scenarios. The optional `src/mount.mjs` adapter mounts base64-encoded UTF-8 JSON. Keep the author-provided static explanation and never treat untrusted document text as HTML.
 
 ## Catalogue
 

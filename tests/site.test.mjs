@@ -20,7 +20,7 @@ test('static docs build is deterministic, self-contained and publishes only perm
   for(const p of pages){
     const html=(await read('dist/'+p)).toString();
     assert.match(html,/Content-Security-Policy/);
-    assert.equal((html.match(/data-explorui-credit href=/g)||[]).length,1);
+    assert.equal((html.match(/<a\b[^>]*data-explorui-credit href=/g)||[]).length,1);
     assert.match(html,/data-explorui-credit href="https:\/\/explorui.dev\/"/);
     assert.match(html,/connect-src &#39;none&#39;/);
     assert.doesNotMatch(html,/unsafe-inline|unsafe-eval/);
@@ -37,5 +37,14 @@ test('static docs build is deterministic, self-contained and publishes only perm
   assert.equal((catalogue.match(/data-explorui="/g)||[]).length,27);
   assert.equal((catalogue.match(/Static explanation/g)||[]).length,27);
   assert.match(first[2].toString(),/JavaScript is required for live validation/);
-  assert.doesNotMatch(first[3].toString(),/<script type="module" src=/);
+  const docs=first[3].toString();
+  assert.doesNotMatch(docs,/<script type="module" src=/);
+  assert.ok(docs.includes('npm install --save-exact --ignore-scripts explorui@'+JSON.parse(await read('package.json')).version));
+  assert.match(docs,/source: node_modules\/explorui/);
+  assert.match(docs,/git clone https:\/\/github.com\/ExplorUI\/explorui.git/);
+  const readme=(await read('README.md')).toString();
+  for(const file of ['index.html','example.mjs']){
+    const sample=(await read('examples/npm-quickstart/'+file)).toString().trim();
+    assert.ok(readme.includes(sample),'README quick start differs from '+file);
+  }
 });
