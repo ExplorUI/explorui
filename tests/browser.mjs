@@ -2,7 +2,11 @@
 // This fixture exercises the exact runtime and CSP without requiring Hugo.
 import {createRequire} from 'node:module';
 import {createServer} from 'node:http';
-import {readFileSync} from 'node:fs';
+import {readFileSync,mkdtempSync,writeFileSync,cpSync,mkdirSync,rmSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 const {chromium}=createRequire(import.meta.url)('playwright');
 const root=new URL('../',import.meta.url);
@@ -12,9 +16,31 @@ const specs=ids.map(id=>JSON.parse(read('examples/specs/'+id+'.json')));
 specs[17].lines[0].text='<img src=x onerror=alert(1)>';
 specs[1].events[0].detail='<img src=x onerror=alert(1)>';
 const html='<!doctype html><html lang="en"><head><meta charset="UTF-8"><link rel="stylesheet" href="/src/explorui.css"><script type="module" src="/src/mount.mjs"></script></head><body><article class="explorui-demo">'+specs.map((s,i)=>'<section id="c'+i+'" class="explorui"><div data-explorui="'+Buffer.from(JSON.stringify(s)).toString('base64')+'"></div><p>Static explanation</p></section>').join('')+'</article></body></html>';
+// Exercise the documented npm route using this candidate's packed archive,
+ // without depending on a registry version already being published.
+const temp=mkdtempSync(join(tmpdir(),'explorui-npm-browser-'));
+const npm=(args,cwd)=>execFileSync('npm',args,{cwd,encoding:'utf8'});
+let quickstart;
+try{
+  const [pack]=JSON.parse(npm(['pack','--json','--ignore-scripts','--pack-destination',temp],fileURLToPath(root)));
+  writeFileSync(join(temp,'package.json'),'{"private":true}');
+  npm(['install','--offline','--ignore-scripts','--no-audit','--no-fund','--no-package-lock',join(temp,pack.filename)],temp);
+  quickstart=join(temp,'public');
+  mkdirSync(join(quickstart,'explorui','brand'),{recursive:true});
+  cpSync(join(temp,'node_modules/explorui/src'),join(quickstart,'explorui/src'),{recursive:true});
+  cpSync(join(temp,'node_modules/explorui/brand/explorui-logo.png'),join(quickstart,'explorui/brand/explorui-logo.png'));
+  cpSync(join(temp,'node_modules/explorui/LICENSE'),join(quickstart,'explorui/LICENSE'));
+  for(const name of ['index.html','example.mjs'])cpSync(new URL('examples/npm-quickstart/'+name,root),join(quickstart,name));
+}catch(e){rmSync(temp,{recursive:true,force:true});throw e;}
+const quickFiles=new Map([['/npm-quickstart/','index.html'],['/npm-quickstart/example.mjs','example.mjs'],['/npm-quickstart/explorui/brand/explorui-logo.png','explorui/brand/explorui-logo.png'],...['explorui.css','index.mjs','mount.mjs','interactive-core.mjs','interactive-renderer.mjs','interactive-v2-core.mjs','interactive-v2-views.mjs'].map(name=>['/npm-quickstart/explorui/src/'+name,'explorui/src/'+name])]);
 const server=createServer((req,res)=>{
   res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'");
-  if(['/src/mount.mjs','/src/index.mjs','/src/interactive-core.mjs','/src/interactive-renderer.mjs','/src/interactive-v2-core.mjs','/src/interactive-v2-views.mjs'].includes(req.url)){res.setHeader('Content-Type','text/javascript');res.end(read(req.url.slice(1)));}
+  if(quickFiles.has(req.url)){
+    const path=quickFiles.get(req.url);
+    const mime=path.endsWith('.mjs')?'text/javascript':path.endsWith('.css')?'text/css':path.endsWith('.png')?'image/png':'text/html';
+    res.setHeader('Content-Type',mime);res.end(readFileSync(join(quickstart,path)));
+  }
+  else if(['/src/mount.mjs','/src/index.mjs','/src/interactive-core.mjs','/src/interactive-renderer.mjs','/src/interactive-v2-core.mjs','/src/interactive-v2-views.mjs'].includes(req.url)){res.setHeader('Content-Type','text/javascript');res.end(read(req.url.slice(1)));}
   else if(req.url==='/brand/explorui-logo.png'){res.setHeader('Content-Type','image/png');res.end(read('brand/explorui-logo.png'));}
   else if(req.url==='/src/explorui.css'){res.setHeader('Content-Type','text/css');res.end(read('src/explorui.css'));}
   else if(req.url==='/'){res.setHeader('Content-Type','text/html');res.end(html);}
@@ -74,6 +100,25 @@ try{
   const noJs=await browser.newContext({javaScriptEnabled:false});
   const staticPage=await noJs.newPage();await staticPage.goto(url);
   assert.equal(await staticPage.getByText('Static explanation',{exact:true}).count(),ids.length);assert.equal(await staticPage.locator('button').count(),0);
-  await noJs.close();await context.close();
+  await staticPage.goto(url+'npm-quickstart/');
+  assert.match(await staticPage.locator('main').textContent(),/2 workshops × 10 seats = 20 seats/);
+  assert.equal(await staticPage.locator('a[data-explorui-credit]').count(),1);
+  assert.equal(await staticPage.locator('button').count(),0);
+  await noJs.close();
+  await context.setOffline(false);
+  await page.goto(url+'npm-quickstart/');
+  await page.locator('#mount [role=status]').waitFor();
+  assert.match(await page.locator('#mount [role=status]').textContent(),/20 seats/);
+  assert.equal(await page.locator('a[data-explorui-credit]').count(),1);
+  await page.locator('.explorui-credit img').evaluate(n=>n.decode());
+  assert.equal(await page.locator('.explorui-credit img').evaluate(n=>n.naturalWidth),512);
+  await context.setOffline(true);const quickBefore=requests.length;
+  await page.locator('#mount input').first().fill('3');
+  await page.locator('#mount input').nth(1).fill('15');
+  assert.match(await page.locator('#mount [role=status]').textContent(),/45 seats/);
+  assert.equal(requests.length,quickBefore);
+  assert.deepEqual(errors,[]);
+  await context.close();
+  console.log('Packaged npm quick start: copied assets, 45 seats, offline controls, static fallback and one linked logo passed.');
   console.log('Browser smoke: all 19 component types, duplicate isolation, inert markup, reset, offline interactions, no interaction requests and no-JS fallback passed.');
-}finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}
+}finally{await browser?.close();await new Promise(resolve=>server.close(resolve));rmSync(temp,{recursive:true,force:true});}
