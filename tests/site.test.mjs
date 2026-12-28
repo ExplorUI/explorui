@@ -28,6 +28,9 @@ test('static docs build is deterministic, self-contained and publishes only perm
       assert.ok((await read('dist'+target)).length,'Broken local link: '+target);
     }
   }
+  const home=first[0].toString();
+  assert.equal((home.match(/data-explorui="/g)||[]).length,7);
+  for(const id of ["research-architecture","research-decision","research-compound-probability","synthetic-timeline","proposal-state","research-quiz"])assert.ok(home.includes("id=\"home-"+id+"\""));
   const catalogue=first[1].toString();
   assert.equal((catalogue.match(/data-explorui="/g)||[]).length,27);
   assert.equal((catalogue.match(/Static explanation/g)||[]).length,27);

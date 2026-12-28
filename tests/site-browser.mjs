@@ -33,8 +33,13 @@ try{
   page.on('pageerror',err=>errors.push(String(err)));
   page.on('request',req=>requests.push(req.url()));
   await page.goto(base+'/');
-  await page.locator('[data-explorui-mounted=true]').waitFor();
-  assert.ok(await page.locator('.hero .explorui select').count()===3);
+  await page.waitForFunction(()=>document.querySelectorAll('[data-explorui-mounted=true]').length===7);
+  assert.equal(await page.locator('.hero .explorui select').count(),2);
+  await page.locator('.hero .explorui select').first().selectOption('observation');
+  await page.locator('.hero .explorui select').nth(1).selectOption('reviewed');
+  assert.match(await page.locator('.hero .explorui [role=status]').textContent(),/total 11 Reviewed/);
+  await page.locator('#home-research-architecture input').uncheck();
+  assert.match(await page.locator('#home-research-architecture [role=status]').textContent(),/1 of 2/);
   assert.equal(await page.locator('img.brand-mark').evaluate(n=>n.complete&&n.naturalWidth===512),true);
   assert.equal(await page.locator('.hero .explorui select').first().evaluate(n=>getComputedStyle(n).colorScheme),'dark');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'Home horizontal overflow');
