@@ -42,7 +42,7 @@ try{
   assert.match(await page.locator('#home-research-architecture [role=status]').textContent(),/1 of 2/);
   assert.equal(await page.locator('a[data-explorui-credit]').count(),1);
   assert.equal(await page.locator('a[data-explorui-credit]').getAttribute('href'),'https://explorui.dev/');
-  assert.equal(await page.locator('.project-badges img').count(),4);
+  assert.equal(await page.locator('.project-badges img').count(),5);
   for(const img of await page.locator('.project-badges img').all())await img.evaluate(n=>n.decode());
   assert.equal(await page.locator('img.brand-mark').evaluate(n=>n.complete&&n.naturalWidth===512),true);
   assert.equal(await page.locator('.hero .explorui select').first().evaluate(n=>getComputedStyle(n).colorScheme),'dark');

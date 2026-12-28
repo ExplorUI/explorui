@@ -37,6 +37,7 @@ function specimen({id,spec},expanded=false){
  return '<section class="explorui"><h2>'+escape(spec.title)+'</h2><p>'+escape(spec.summary)+'</p><div data-explorui="'+payload(spec)+'"></div><details class="explorui__fallback"'+(expanded?' open':'')+'><summary>Static explanation</summary><ul>'+spec.fallback.map(f=>'<li>'+escape(f)+'</li>').join('')+'</ul></details></section>';
 }
 const badges='<div class="project-badges">'+[
+ ['npm','npm: 0.1.0-alpha.0','https://www.npmjs.com/package/explorui'],
  ['license','Licence: Apache-2.0','/LICENSE'],
  ['status','Status: alpha','/docs/#release'],
  ['dependencies','Runtime dependencies: 0','/docs/#security'],
@@ -78,7 +79,7 @@ for(const [path,html] of [['index.html',home],['components/index.html',catalogue
 for(const path of ['LICENSE',...runtimeFiles.map(f=>'src/'+f),'schemas/interactive-v1.schema.json','schemas/interactive-v2.schema.json',...specs.map(x=>'examples/specs/'+x.id+'.json')])await put(path,await read(path));
 await put('explorui-logo.png',await read('brand/explorui-logo.png'));
 await put('brand/explorui-logo.png',await read('brand/explorui-logo.png'));
-for(const id of ['license','status','dependencies','ci'])await put('badges/'+id+'.svg',await read('site/badges/'+id+'.svg'));
+for(const id of ['npm','license','status','dependencies','ci'])await put('badges/'+id+'.svg',await read('site/badges/'+id+'.svg'));
 await put('site.css',await read('site/site.css'));
 await put('playground.mjs',await read('site/playground.mjs'));
 console.log('Built 5 documentation pages, '+specs.length+' examples and '+grouped.length+' component types into dist/.');

@@ -1,8 +1,12 @@
 # Alpha release gate
 
-ExplorUI is an early alpha. The package is intentionally published on the `alpha` dist-tag, not `latest`. The API and schema vocabulary are not yet stable. Confirm the registry state before publishing; versions cannot be overwritten.
+ExplorUI is an early alpha. Use the `alpha` dist-tag for prereleases. The initial registry publication also set `latest`; it is not a stable release. The API and schema vocabulary are not yet stable. Confirm the registry state before publishing; versions cannot be overwritten.
 
-## Review before the first publish
+## Published releases
+
+- [0.1.0-alpha.0 on npm](https://www.npmjs.com/package/explorui/v/0.1.0-alpha.0) · [GitHub prerelease](https://github.com/ExplorUI/explorui/releases/tag/v0.1.0-alpha.0) · source commit `a17cd516847e458e80a344020f2a1b27dab52586`. Registry integrity matched the reviewed package. Both `alpha` and `latest` initially resolve to this alpha; there is no stable release. No GitHub OIDC provenance is claimed for the initial manual publication.
+
+## Release review checklist
 
 - [ ] Review source provenance and Apache-2.0 attribution (CirriusTech PR 50 and ExplorUI extraction).
 - [ ] Confirm the project name and trademark screening.
@@ -12,7 +16,7 @@ ExplorUI is an early alpha. The package is intentionally published on the `alpha
 
 The publishable package contains only runtime source, logo, schemas, package metadata, security guidance, README and licence. No dependencies, lifecycle scripts or build output. CI tests the packed archive by installing it offline and exercising the exports.
 
-## First release (maintainer, interactive)
+## First release (completed; historical bootstrap instructions)
 
 After merging the release preparation PR and confirming its CI, use a clean clone of the reviewed revision on your own machine, with Node 24 and npm 11.21.3 or newer. Check `git status` and the commit before publishing.
 

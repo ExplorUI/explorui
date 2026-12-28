@@ -4,6 +4,8 @@
 
 [![Licence: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE) [![Status: alpha](https://img.shields.io/badge/status-alpha-orange)](RELEASE.md) [![Runtime dependencies: 0](https://img.shields.io/badge/runtime_dependencies-0-brightgreen)](package.json) [![CI](https://img.shields.io/github/actions/workflow/status/ExplorUI/explorui/ci.yml?branch=main)](https://github.com/ExplorUI/explorui/actions/workflows/ci.yml)
 
+[![npm alpha](https://img.shields.io/npm/v/explorui/alpha)](https://www.npmjs.com/package/explorui) [![npm monthly downloads](https://img.shields.io/npm/dm/explorui)](https://www.npmjs.com/package/explorui)
+
 **Don't just read. Explore.**
 
 ExplorUI is a small, dependency-free JavaScript library for turning authored, versioned JSON into interactive research, educational and technical documents. Readers can change assumptions, inspect evidence and explore models locally. Ordinary text remains available without JavaScript.
@@ -18,13 +20,13 @@ The repository includes a standalone documentation site with 27 live examples, a
 
 ## First five minutes
 
-Install the alpha from npm when the first release is available:
+Install the published alpha from npm:
 
 ```sh
 npm install --save-exact explorui@0.1.0-alpha.0
 ```
 
-Import `validate` and `render` from `explorui` in your browser bundler and the stylesheet from `explorui/styles.css`. Verify the bundler serves the logo relative to the module. For a no-build site, copy the installed package's `src/` directory and `brand/explorui-logo.png` to the same public package directory as described below. The Git checkout works independently of npm publication.
+Import `validate` and `render` from `explorui` in your browser bundler and the stylesheet from `explorui/styles.css`. Verify the bundler serves the logo relative to the module. For a no-build site, copy the installed package's `src/` directory and `brand/explorui-logo.png` to the same public package directory as described below. The Git checkout also works independently of npm publication.
 
 Clone the repository and run the checks (Node 20+):
 
