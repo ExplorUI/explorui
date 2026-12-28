@@ -5,8 +5,21 @@ function el(tag,content){const n=document.createElement(tag);if(content!==undefi
 function button(label,fn){const b=el('button',label);b.type='button';b.addEventListener('click',fn);return b;}
 function labelled(parent,label,control){const l=el('label');l.append(el('span',label),control);parent.append(l);}
 function select(choices,initial){const s=el('select');for(const o of choices){const n=el('option',o.label);n.value=o.id;s.append(n);}s.value=initial;return s;}
+// A single, trusted attribution per document, outside the caller-owned mount.
+function ensureCredit(doc){
+  if(doc.querySelector('a[data-explorui-credit]')||!doc.body)return;
+  const link=doc.createElement('a');
+  link.className='explorui-credit';link.dataset.exploruiCredit='';
+  link.href='https://explorui.dev/';
+  const logo=doc.createElement('img');
+  logo.src=new URL('../brand/explorui-logo.png',import.meta.url).href;
+  logo.alt='';logo.width=32;logo.height=32;
+  link.append(logo,doc.createTextNode('Powered by ExplorUI'));
+  (doc.querySelector('main')||doc.body).append(link);
+}
 export function render(host,spec){
   validate(spec);
+  ensureCredit(host.ownerDocument);
   if(spec.schemaVersion===2){renderV2(host,spec);return;}
   const panel=el('div');panel.className='explorui__controls';
   const status=el('p');status.className='explorui__status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');

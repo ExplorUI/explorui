@@ -12,7 +12,7 @@ test('static docs build is deterministic, self-contained and publishes only perm
   const first=await Promise.all(pages.map(p=>read('dist/'+p)));
   build();
   for(let i=0;i<pages.length;i++)assert.deepEqual(await read('dist/'+pages[i]),first[i]);
-  assert.deepEqual((await readdir(new URL('dist/',root))).sort(),['LICENSE','components','docs','examples','explorui-logo.png','index.html','playground','playground.mjs','schemas','site.css','src']);
+  assert.deepEqual((await readdir(new URL('dist/',root))).sort(),['LICENSE','badges','brand','components','docs','examples','explorui-logo.png','index.html','playground','playground.mjs','schemas','site.css','src']);
   for(const file of await readdir(new URL('src/',root)))assert.deepEqual(await read('dist/src/'+file),await read('src/'+file));
   for(const file of await readdir(new URL('schemas/',root)))assert.deepEqual(await read('dist/schemas/'+file),await read('schemas/'+file));
   assert.deepEqual(await read('dist/LICENSE'),await read('LICENSE'));
@@ -20,6 +20,8 @@ test('static docs build is deterministic, self-contained and publishes only perm
   for(const p of pages){
     const html=(await read('dist/'+p)).toString();
     assert.match(html,/Content-Security-Policy/);
+    assert.equal((html.match(/data-explorui-credit href=/g)||[]).length,1);
+    assert.match(html,/data-explorui-credit href="https:\/\/explorui.dev\/"/);
     assert.match(html,/connect-src &#39;none&#39;/);
     assert.doesNotMatch(html,/unsafe-inline|unsafe-eval/);
     assert.doesNotMatch(html,/<script(?![^>]*src="\/)/);

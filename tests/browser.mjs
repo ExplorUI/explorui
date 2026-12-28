@@ -15,6 +15,7 @@ const html='<!doctype html><html lang="en"><head><meta charset="UTF-8"><link rel
 const server=createServer((req,res)=>{
   res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'");
   if(['/src/mount.mjs','/src/index.mjs','/src/interactive-core.mjs','/src/interactive-renderer.mjs','/src/interactive-v2-core.mjs','/src/interactive-v2-views.mjs'].includes(req.url)){res.setHeader('Content-Type','text/javascript');res.end(read(req.url.slice(1)));}
+  else if(req.url==='/brand/explorui-logo.png'){res.setHeader('Content-Type','image/png');res.end(read('brand/explorui-logo.png'));}
   else if(req.url==='/src/explorui.css'){res.setHeader('Content-Type','text/css');res.end(read('src/explorui.css'));}
   else if(req.url==='/'){res.setHeader('Content-Type','text/html');res.end(html);}
   else {res.statusCode=404;res.end();}
@@ -36,6 +37,11 @@ try{
   assert.equal(await page.locator('#c1 select').evaluate(n=>getComputedStyle(n).appearance),'none');
   await page.locator('body').evaluate(n=>n.classList.add('dark'));
   assert.equal(await page.locator('#c1 select').evaluate(n=>getComputedStyle(n).colorScheme),'dark');
+  const credit=page.locator('a[data-explorui-credit]');
+  assert.equal(await credit.count(),1);
+  assert.equal(await credit.getAttribute('href'),'https://explorui.dev/');
+  await credit.locator('img').evaluate(n=>n.decode());
+  assert.equal(await credit.locator('img').evaluate(n=>n.naturalWidth),512);
   await context.setOffline(true);const before=requests.length;
   const status=i=>page.locator('#c'+i+' [role=status]').textContent();
   await page.locator('#c0 select').nth(2).selectOption('weak');assert.match(await status(0),/^Failed/);assert.match(await status(6),/^Satisfied/);

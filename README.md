@@ -1,6 +1,8 @@
 # ExplorUI
 
-<img src="brand/explorui-logo.png" alt="ExplorUI logo" width="112">
+<a href="https://explorui.dev/"><img src="brand/explorui-logo.png" alt="ExplorUI logo" width="112"></a>
+
+[![Licence: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE) [![Status: alpha](https://img.shields.io/badge/status-alpha-orange)](RELEASE.md) [![Runtime dependencies: 0](https://img.shields.io/badge/runtime_dependencies-0-brightgreen)](package.json) [![CI](https://img.shields.io/github/actions/workflow/status/ExplorUI/explorui/ci.yml?branch=main)](https://github.com/ExplorUI/explorui/actions/workflows/ci.yml)
 
 **Don't just read. Explore.**
 
@@ -50,7 +52,7 @@ validate(spec);
 render(document.querySelector('#interactive'), spec);
 ```
 
-Supply an empty mount element inside a container with class `explorui`, link `src/explorui.css`, and provide meaningful static fallback in the surrounding HTML. The optional `src/mount.mjs` adapter loads base64 UTF-8 JSON from `data-explorui` attributes. See `scripts/build-demo.mjs` for a complete safe encoding example. Do not convert untrusted document text into HTML.
+Serve the upstream `brand/explorui-logo.png` alongside `src/`. The renderer adds one linked page credit; static generators can supply their own accessible link with `data-explorui-credit` to retain it without JavaScript. Supply an empty mount element inside a container with class `explorui`, link `src/explorui.css`, and provide meaningful static fallback in the surrounding HTML. The optional `src/mount.mjs` adapter loads base64 UTF-8 JSON from `data-explorui` attributes. See `scripts/build-demo.mjs` for a complete safe encoding example. Do not convert untrusted document text into HTML.
 
 ## Catalogue
 
