@@ -14,6 +14,7 @@
   },
   "files": [
     "src",
+    "brand/explorui-logo.png",
     "schemas",
     "LICENSE",
     "README.md",

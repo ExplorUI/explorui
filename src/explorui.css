@@ -128,3 +128,13 @@ body.dark .explorui :is(select,input), .explorui[data-theme="dark"] :is(select,i
 .explorui .explorui__diff {white-space:pre;overflow-x:auto;max-width:100%;}
 .explorui__diff-add {background:rgba(22,163,74,.18);}
 .explorui__diff-remove {background:rgba(220,38,38,.18);}
+
+/* One page-level attribution, independent of the individual component theme. */
+.explorui-credit {
+  display:flex;align-items:center;justify-content:center;gap:.55rem;
+  width:fit-content;max-width:100%;margin:1rem auto;padding:.35rem .6rem;
+  min-height:44px;font:inherit;font-size:.875rem;color:inherit;
+  text-decoration:underline;text-underline-offset:.2em;
+}
+.explorui-credit img {display:block;width:32px;height:32px;max-width:32px;object-fit:contain;border-radius:6px;flex:none;margin:0;}
+.explorui-credit:focus-visible {outline:3px solid currentColor;outline-offset:3px;}

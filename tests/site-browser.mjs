@@ -19,7 +19,7 @@ const server=createServer((req,res)=>{
   const file=files.get(path);
   if(!file){res.statusCode=404;res.end();return;}
   res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'");
-  res.setHeader('Content-Type',path.endsWith('.mjs')?'text/javascript':path.endsWith('.css')?'text/css':path.endsWith('.json')?'application/json':'text/html');
+  res.setHeader('Content-Type',path.endsWith('.mjs')?'text/javascript':path.endsWith('.css')?'text/css':path.endsWith('.json')?'application/json':path.endsWith('.png')?'image/png':path.endsWith('.svg')?'image/svg+xml':'text/html');
   res.end(file);
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
@@ -33,8 +33,18 @@ try{
   page.on('pageerror',err=>errors.push(String(err)));
   page.on('request',req=>requests.push(req.url()));
   await page.goto(base+'/');
-  await page.locator('[data-explorui-mounted=true]').waitFor();
-  assert.ok(await page.locator('.hero .explorui select').count()===3);
+  await page.waitForFunction(()=>document.querySelectorAll('[data-explorui-mounted=true]').length===7);
+  assert.equal(await page.locator('.hero .explorui select').count(),2);
+  await page.locator('.hero .explorui select').first().selectOption('observation');
+  await page.locator('.hero .explorui select').nth(1).selectOption('reviewed');
+  assert.match(await page.locator('.hero .explorui [role=status]').textContent(),/total 11 Reviewed/);
+  await page.locator('#home-research-architecture input').uncheck();
+  assert.match(await page.locator('#home-research-architecture [role=status]').textContent(),/1 of 2/);
+  assert.equal(await page.locator('a[data-explorui-credit]').count(),1);
+  assert.equal(await page.locator('a[data-explorui-credit]').getAttribute('href'),'https://explorui.dev/');
+  assert.equal(await page.locator('.project-badges img').count(),4);
+  for(const img of await page.locator('.project-badges img').all())await img.evaluate(n=>n.decode());
+  assert.equal(await page.locator('img.brand-mark').evaluate(n=>n.complete&&n.naturalWidth===512),true);
   assert.equal(await page.locator('.hero .explorui select').first().evaluate(n=>getComputedStyle(n).colorScheme),'dark');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'Home horizontal overflow');
   await page.goto(base+'/components/');
@@ -72,6 +82,7 @@ try{
   const staticPage=await noJs.newPage();
   await staticPage.goto(base+'/components/');
   assert.equal(await staticPage.locator('details.explorui__fallback[open]').count(),27);
+  assert.equal(await staticPage.locator('a[data-explorui-credit]').count(),1);
   await staticPage.goto(base+'/playground/');
   assert.match(await staticPage.locator('#preview').textContent(),/Static explanation/);
   assert.equal(await staticPage.locator('#run').isDisabled(),true);
