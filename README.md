@@ -8,7 +8,7 @@
 
 ExplorUI is a small, dependency-free JavaScript library for turning authored, versioned JSON into interactive research, educational and technical documents. Readers can change assumptions, inspect evidence and explore models locally. Ordinary text remains available without JavaScript.
 
-**Status:** pre-release alpha; not yet published to npm. The implementation was extracted from CirriusTech's interactive research publishing prototype. Do not rely on the current API or schema vocabulary as stable until a release is reviewed.
+**Status:** alpha. Check the [npm registry](https://www.npmjs.com/package/explorui) for published versions. The implementation was extracted from CirriusTech's interactive research publishing prototype. Do not rely on the current API or schema vocabulary as stable until a release is reviewed.
 
 ## Documentation
 
@@ -17,6 +17,14 @@ ExplorUI is a small, dependency-free JavaScript library for turning authored, ve
 The repository includes a standalone documentation site with 27 live examples, a JSON playground, quick-start guides and a schema reference. Build it with `npm run site` and serve `dist/`; Netlify configuration is included. No analytics or runtime services.
 
 ## First five minutes
+
+Install the alpha from npm when the first release is available:
+
+```sh
+npm install --save-exact explorui@0.1.0-alpha.0
+```
+
+Import `validate` and `render` from `explorui` in your browser bundler and the stylesheet from `explorui/styles.css`. Verify the bundler serves the logo relative to the module. For a no-build site, copy the installed package's `src/` directory and `brand/explorui-logo.png` to the same public package directory as described below. The Git checkout works independently of npm publication.
 
 Clone the repository and run the checks (Node 20+):
 
@@ -90,4 +98,4 @@ Browser and accessibility validation are release gates. Node tests exercise vali
 
 ## Licensing
 
-The public source is licensed under Apache-2.0. The alpha package remains unpublished; review provenance and release gates before distributing a tagged or npm release. No third-party runtime code or site images are intentionally included.
+The public source is licensed under Apache-2.0. The public package follows the same Apache-2.0 licence. Review the [release gates](https://github.com/ExplorUI/explorui/blob/main/RELEASE.md) before publishing. No third-party runtime code is included.

@@ -1,7 +1,6 @@
 {
   "name": "explorui",
   "version": "0.1.0-alpha.0",
-  "private": true,
   "description": "Dependency-free declarative UI for interactive publishing.",
   "type": "module",
   "license": "Apache-2.0",
@@ -10,7 +9,8 @@
     "./core": "./src/interactive-core.mjs",
     "./mount": "./src/mount.mjs",
     "./styles.css": "./src/explorui.css",
-    "./schemas/*": "./schemas/*"
+    "./schemas/*": "./schemas/*",
+    "./logo.png": "./brand/explorui-logo.png"
   },
   "files": [
     "src",
@@ -42,5 +42,15 @@
     "visualisation",
     "offline",
     "json-schema"
-  ]
+  ],
+  "author": "Graham Gold",
+  "homepage": "https://explorui.dev/",
+  "bugs": {
+    "url": "https://github.com/ExplorUI/explorui/issues"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org",
+    "access": "public",
+    "tag": "alpha"
+  }
 }
